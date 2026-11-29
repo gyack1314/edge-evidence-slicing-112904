@@ -1,0 +1,213 @@
+{
+  "capacity": 6,
+  "device": "feed",
+  "boot": 4,
+  "events": [
+    {
+      "id": "e1",
+      "seq": 4,
+      "span": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "e2",
+      "seq": 6,
+      "span": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "e1",
+      "boot": 5,
+      "seq": 2,
+      "span": [
+        0,
+        4
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "seq": 1,
+      "feed": 1,
+      "count": 0,
+      "local": 70
+    },
+    {
+      "seq": 2,
+      "feed": 1,
+      "count": 1,
+      "local": 71
+    },
+    {
+      "seq": 3,
+      "feed": 1,
+      "count": 2,
+      "local": 72
+    },
+    {
+      "seq": 4,
+      "feed": 0,
+      "count": 3,
+      "local": 73
+    },
+    {
+      "seq": 5,
+      "feed": 0,
+      "count": 4,
+      "local": 74
+    },
+    {
+      "seq": 6,
+      "feed": 0,
+      "count": 5,
+      "local": 75
+    },
+    {
+      "seq": 7,
+      "feed": 0,
+      "count": 6,
+      "local": 76
+    },
+    {
+      "seq": 8,
+      "feed": 0,
+      "count": 7,
+      "local": 77
+    }
+  ],
+  "visibility": {
+    "partner": [
+      "feed",
+      "count"
+    ],
+    "onsite": [
+      "feed",
+      "count",
+      "local"
+    ]
+  },
+  "log": [
+    [
+      "freeze",
+      "e1",
+      4
+    ],
+    [
+      "freeze",
+      "e2",
+      4
+    ],
+    [
+      "issue",
+      "P1",
+      "partner",
+      "e1",
+      4
+    ],
+    [
+      "ack",
+      "P1",
+      4,
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      "disconnect"
+    ],
+    [
+      "reconnect"
+    ],
+    [
+      "ack",
+      "P1",
+      4,
+      [
+        4,
+        6
+      ]
+    ],
+    [
+      "reclaim"
+    ],
+    [
+      "reboot",
+      5
+    ]
+  ],
+  "control": {
+    "truncated": [
+      4,
+      8
+    ],
+    "requires": [
+      2,
+      4
+    ]
+  },
+  "arrivals": [
+    [
+      "sample",
+      4,
+      1
+    ],
+    [
+      "sample",
+      4,
+      2
+    ],
+    [
+      "sample",
+      4,
+      3
+    ],
+    [
+      "sample",
+      4,
+      4
+    ],
+    [
+      "freeze",
+      "e1",
+      4
+    ],
+    [
+      "sample",
+      4,
+      5
+    ],
+    [
+      "sample",
+      4,
+      6
+    ],
+    [
+      "freeze",
+      "e2",
+      4
+    ],
+    [
+      "sample",
+      4,
+      7
+    ],
+    [
+      "sample",
+      4,
+      8
+    ]
+  ],
+  "limits": {
+    "captureSpan": "half-open",
+    "prefixChannels": [
+      "feed",
+      "count"
+    ],
+    "evidenceNeedsPre": 2
+  }
+}
