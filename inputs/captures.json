@@ -209,5 +209,14 @@
       "count"
     ],
     "evidenceNeedsPre": 2
+  },
+  "retentionPromise": {
+    "pack": "P1",
+    "boot": 4,
+    "span": [
+      2,
+      6
+    ],
+    "issuedBefore": "seq8"
   }
 }
