@@ -1,0 +1,57 @@
+{
+  "device": "capper-line-b",
+  "boot": 11,
+  "capacity": 5,
+  "events": [
+    { "id": "jam-a", "seq": 5, "span": [2, 9] },
+    { "id": "jam-b", "seq": 7, "span": [4, 10] }
+  ],
+  "samples": [
+    { "seq": 1, "feed": 1, "count": 10, "pulse": 3, "vibration": 40 },
+    { "seq": 2, "feed": 1, "count": 11, "pulse": 3, "vibration": 41 },
+    { "seq": 3, "feed": 1, "count": 12, "pulse": 3, "vibration": 42 },
+    { "seq": 4, "feed": 1, "count": 13, "pulse": 2, "vibration": 55 },
+    { "seq": 5, "feed": 1, "count": 13, "pulse": 0, "vibration": 78 },
+    { "seq": 6, "feed": 1, "count": 13, "pulse": 0, "vibration": 81 },
+    { "seq": 7, "feed": 0, "count": 13, "pulse": 0, "vibration": 80 },
+    { "seq": 8, "feed": 0, "count": 13, "pulse": 0, "vibration": 79 },
+    { "seq": 9, "feed": 0, "count": 13, "pulse": 0, "vibration": 79 }
+  ],
+  "visibility": {
+    "partner": ["feed", "count", "pulse"],
+    "onsite": ["feed", "count", "pulse", "vibration"]
+  },
+  "limits": {
+    "captureSpan": "half-open",
+    "prefixChannels": ["feed", "count", "pulse"],
+    "onsiteLocating": ["vibration"],
+    "evidenceNeedsPre": 2,
+    "segmentSize": 2,
+    "signCapacity": 4
+  },
+  "arrivals": [
+    ["sample", 11, 1],
+    ["sample", 11, 2],
+    ["sample", 11, 3],
+    ["sample", 11, 4],
+    ["sample", 11, 5],
+    ["freeze", "jam-a", 11],
+    ["sample", 11, 6],
+    ["sample", 11, 7],
+    ["freeze", "jam-b", 11],
+    ["sample", 11, 8],
+    ["sample", 11, 9]
+  ],
+  "log": [
+    ["freeze", "jam-a", 11],
+    ["onsite", "jam-a", 11, { "at": "seq5", "field": "vibration", "check": "振动越限", "result": "78>70 越限" }],
+    ["freeze", "jam-b", 11],
+    ["barrier", "before-seq", 7, "issue", "Q1", "partner", "jam-a", 11],
+    ["barrier", "before-seq", 7, "ack", "Q1", 11, [4, 6]],
+    ["disconnect"],
+    ["reconnect"]
+  ],
+  "receiverReport": [
+    { "packId": "Q1", "span": [4, 6] }
+  ]
+}

@@ -7,6 +7,11 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "validate:fixture": "node bin/cli.mjs validate inputs/captures.json",
+    "run:fixture": "node bin/cli.mjs run inputs/captures.json",
+    "reclaim:fixture": "node bin/cli.mjs reclaim inputs/captures.json",
+    "package:fixture": "node bin/cli.mjs package inputs/captures.json e2 4",
+    "run:example": "node bin/cli.mjs run examples/capper-line-b.json"
   }
 }
